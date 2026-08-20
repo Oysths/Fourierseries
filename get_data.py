@@ -1,4 +1,5 @@
 import pygame as pg
+import json
 
 frames = pg.time.Clock()
 
@@ -12,6 +13,9 @@ def keypress(key):
     pass
 
 keys_down = {}
+
+coordslist = []
+
 while running:
     frames.tick(60) #60fps
     for event in pg.event.get():
@@ -41,5 +45,17 @@ while running:
             if event.button == 1:
                 keypress('click')
             
+    if left_click:
+        coordslist.append({"x": mouse_pos[0], "y": mouse_pos[1]})
+
+    print(coordslist)
+    if len(coordslist) > 1:
+        for i in range (len(coordslist)-1):
+            pg.draw.line(screen, (0, 0, 0), (coordslist[i]["x"], coordslist[i]["y"]), (coordslist[i+1]["x"], coordslist[i+1]["y"]), 3)
+
     pg.display.flip()
+
+with open("drawingdata.json", "w") as file:
+    json.dump(coordslist, file, indent=4)
+
 pg.quit()
